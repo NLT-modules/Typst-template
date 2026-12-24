@@ -1,3 +1,3 @@
-# Thesis Overview
+# Water onder de loep
 
-This document demonstrates a master thesis structure where metadata and front matter are shared between web and PDF renderers.
+Hoe kies je een geschikte plek voor een schoolvijver? In deze NLT-lesmodule onderzoek je de waterkwaliteit van twee sloten. Je vergelijkt metingen en brengt advies uit aan de leerlingenraad.

@@ -20,15 +20,15 @@
 #let render_bibliography(
   bibliography_file: none,
   show_bibliography: true,
-  bibliography_title: "Bibliography",
+  bibliography_title: "Bronnen",
   bibliography_style: "chicago-author-date",
   bibliography_numbered_heading: false,
 ) = {
   if show_bibliography and bibliography_file != none and bibliography_file != "" {
     let resolved_bibliography_file = resolve_bibliography_path(bibliography_file)
-    pagebreak()
+    pagebreak(weak: true)
     show bibliography: set heading(
-      numbering: if bibliography_numbered_heading { "1." } else { none },
+      numbering: if bibliography_numbered_heading { "1" } else { none },
     )
     bibliography(
       resolved_bibliography_file,

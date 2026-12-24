@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 639656 1285240" fill="#171D44">
+  <!-- De vier vrije vormen uit de groep op het NLT-omslag, in Word-eenheden. -->
+  <g transform="scale(.99955 .99968)">
+    <path d="M294348 0 C137271 11983 11983 137271 0 294310 C162305 293737 293776 162305 294348 0 Z"/>
+    <path transform="translate(0 345550)" d="M0 0 C11983 157077 137271 282365 294348 294310 C293776 132042 162305 572 0 0 Z"/>
+    <path transform="translate(345596 345550)" d="M0 294310 C157077 282327 282365 157039 294348 0 C132043 572 572 132004 0 294310 Z"/>
+  </g>
+  <rect x="294640" y="690880" width="48895" height="594360"/>
+</svg>

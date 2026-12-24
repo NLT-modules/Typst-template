@@ -1,12 +1,12 @@
 jtex: v1
 kind: typst
-title: Thesis Typst Template for MyST
-description: A modular Typst thesis template for MyST projects, with configurable cover, title page, front matter, and bibliography.
+title: NLT-lesmodule voor leerlingen
+description: MyST- en Typst-template voor leerlingmateriaal van Natuur, Leven en Technologie.
 template: template.typ
 version: 0.1.0
 license: MIT
 tags:
-  - thesis
+  - nlt
   - typst
   - myst
 
@@ -15,34 +15,21 @@ files:
   - template.typ
   - src/main.typ
 
-  # Default bundled assets
+  # Gedeelde afbeeldingen
   - src/assets/assets.typ
-  - src/assets/brand_assets/logo.svg
   - src/assets/brand_assets/international-logo_black_rgb.svg
   - src/assets/brand_assets/international-logo_white_rgb.svg
   - src/assets/template_figures/defaultcover.jpg
 
-  # Open Sans
-  - src/assets/fonts/OpenSans/OFL.txt  
-  - src/assets/fonts/OpenSans/static/OpenSans-Bold.ttf
-  - src/assets/fonts/OpenSans/static/OpenSans-BoldItalic.ttf
-  - src/assets/fonts/OpenSans/static/OpenSans-Italic.ttf
-  - src/assets/fonts/OpenSans/static/OpenSans-Regular.ttf
+  - src/assets/brand_assets/nlt.png
+  - src/assets/brand_assets/kiem.svg
+  - src/assets/template_figures/onderzoek.jpeg
 
-  # Optional bundled STIX fonts
-  - src/assets/fonts/STIX_Two_Math/OFL.txt
-  - src/assets/fonts/STIX_Two_Math/static/STIXTwoMath-Regular.ttf
-  - src/assets/fonts/STIX_Two_Text/OFL.txt
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-Bold.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-BoldItalic.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-Italic.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-Medium.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-MediumItalic.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-Regular.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-SemiBold.ttf
-  - src/assets/fonts/STIX_Two_Text/static/STIXTwoText-SemiBoldItalic.ttf
-
-  # Layout modules
+  # Opmaak
+  - src/myst.typ
+  - src/layout/huisstijl.typ
+  - src/layout/nummering.typ
+  - src/layout/omslag.typ
   - src/layout/cover.typ
   - src/layout/titlepage.typ
   - src/layout/frontmatter.typ
@@ -61,7 +48,7 @@ doc:
     description: "Optional subtitle shown under the main title on the cover and title page."
   - id: authors
     required: true
-    description: "Document author list, usually the student name or names."
+    description: "Auteurs van de lesmodule, vermeld in het colofon."
   - id: contributors
     description: "Optional contributors such as supervisors or committee members. On the detailed title-page layouts, ids like supervisor-1 or committee-1 are used to group them."
   - id: affiliations
@@ -76,7 +63,7 @@ doc:
     description: "Optional keyword list shown below the abstract."
 
 parts:
-  # Optional front-matter part files 
+  # Optional front-matter part files
   - id: abstract
     description: "Abstract text rendered on the opening front-matter page."
   - id: preface
@@ -93,9 +80,18 @@ options:
   - id: show_cover_full
     type: boolean
     description: "Render a separate cover page before the title page. Default: true."
+  - id: show_back_cover
+    type: boolean
+    description: "Plaats het NLT-beeldmerk op een ongenummerde, even achterpagina. Standaard aan."
+  - id: module_classes
+    type: string
+    description: "Doelgroep na ‘NLT lesmodule voor’. Zonder deze optie verschijnt de ondertitel."
+  - id: cover_partner_logo
+    type: file
+    description: "Optioneel logo van de ontwikkelende organisatie, rechtsonder op de NLT-voorkant."
   - id: show_title_page
     type: boolean
-    description: "Render the title page after the cover page. Default: true."
+    description: "Extra titelpagina voor de klassieke varianten. Standaard uit."
   - id: show_contributor_affiliations
     type: boolean
     description: "Show affiliation lines under supervisor and committee names on the detailed title-page layouts. Default: true."
@@ -119,7 +115,7 @@ options:
     description: "When an extra verso page is needed before the main matter, print a conventional blank-page statement instead of leaving it empty. Default: false."
   - id: verso_blank_page_statement
     type: string
-    description: "Statement printed on the inserted verso page when show_verso_blank_page_statement is true. Default: This page is intentionally left blank."
+    description: "Statement printed on the inserted verso page when show_verso_blank_page_statement is true. Default: Deze pagina is bewust leeg gelaten."
 
   # Bibliography
   - id: show_bibliography
@@ -127,7 +123,7 @@ options:
     description: "Render the bibliography section after the document content. Default: true."
   - id: bibliography_title
     type: string
-    description: "Title used for the bibliography section. Default: Bibliography."
+    description: "Title used for the bibliography section. Default: Bronnen."
   - id: bibliography_style
     type: string
     description: "Bibliography style passed to Typst, for example ieee, apa, mla, chicago-author-date, or chicago-notes. Default: chicago-author-date."
@@ -141,21 +137,21 @@ options:
     description: "Paper size for the whole document. Default: a4. Common values include a4 and us-letter."
   - id: margin_top_cm
     type: number
-    description: "Top page margin in centimeters. Default: 2.5."
+    description: "Top page margin in centimeters. Default: 2.54."
   - id: margin_bottom_cm
     type: number
-    description: "Bottom page margin in centimeters. Default: 2.5."
+    description: "Bottom page margin in centimeters. Default: 2.54."
   - id: margin_left_cm
     type: number
-    description: "Left page margin in centimeters. Default: 2.5."
+    description: "Left page margin in centimeters. Default: 2.54."
   - id: margin_right_cm
     type: number
-    description: "Right page margin in centimeters. Default: 2.5."
+    description: "Right page margin in centimeters. Default: 2.54."
 
   # Typography
   - id: font_body
     type: string
-    description: "Body font family. Default: Libertinus Serif."
+    description: "Body font family. Default: Open Sans (system), with built-in Libertinus Serif as fallback."
   - id: font_mono
     type: string
     description: "Monospace font family for code and raw blocks. Default: DejaVu Sans Mono."
@@ -167,12 +163,12 @@ options:
     description: "Base text size in points. Default: 11."
   - id: line_spacing_em
     type: number
-    description: "Paragraph leading in em units. Default: 0.7."
+    description: "Extra regelafstand in em boven op de regelhoogte uit Word. Standaard 0."
 
   # Branding and shared assets
   - id: logo
     type: file
-    description: "Shared TU logo used on the title page, colophon, and as a fallback on the graphical cover. If omitted, the bundled template logo is used."
+    description: "Logo voor het omslag en de optionele titelpagina. Standaard het NLT-logo."
   - id: isbn
     type: string
     description: "Optional ISBN project option shown in the colophon publication table when provided."
@@ -180,13 +176,13 @@ options:
   # Cover page
   - id: cover_page_variant
     type: string
-    description: "Cover-page layout. Accepted values: 1/simple, 2/graphical, 3/custom. Default: simple."
+    description: "Cover-page layout. Accepted values: nlt (default), 1/simple, 2/graphical, 3/custom."
   - id: show_cover_subtitle
     type: boolean
-    description: "Show the document subtitle on the cover page. Applies to both simple and graphical cover variants. Default: true."
+    description: "Show the document subtitle on the cover page. Applies to all cover variants. Default: true."
   - id: cover_background_image
     type: file
-    description: "Background image for the graphical cover variant. If omitted, the bundled template cover image is used."
+    description: "Photograph for the NLT or graphical cover. If omitted, the bundled template cover image is used."
   - id: cover_image
     type: file
     description: "Legacy alias for cover_background_image."
@@ -204,7 +200,7 @@ options:
     description: "Optional override for graphical-cover title, subtitle, and author text color. Accepted values: white, black, or a hex color like #f5f5f5."
   - id: cover_title_font
     type: string
-    description: "Optional override for graphical-cover title font. Passed directly to Typst, for example Roboto Slab, Arial, or Times New Roman."
+    description: "Optional override for graphical-cover title font. Defaults to the body font."
   - id: cover_title_weight
     type: string
     description: "Optional font weight for the graphical-cover title. Passed directly to Typst, for example regular, medium, bold, light, or extralight."
@@ -261,7 +257,7 @@ options:
     description: "Show a thin footer bar at the bottom of the graphical cover. Default: false."
   - id: cover_footer_bar_height
     type: number
-    description: "Height of the graphical-cover footer bar in centimeters. Default: 2." 
+    description: "Height of the graphical-cover footer bar in centimeters. Default: 2."
 
   # Title page
   - id: title_page_variant
@@ -276,12 +272,30 @@ options:
   - id: title_page_logo_alignment
     type: string
     description: "Alignment of the title-page logo in the basic/simple layout. Accepted values: left or center. Default: center. The formal layout stays centered; the custom stub ignores this option."
+  - id: show_back_cover
+    type: boolean
+    description: "Plaats het NLT-beeldmerk op een ongenummerde, even achterpagina. Standaard aan."
+  - id: module_classes
+    type: string
+    description: "Doelgroep na ‘NLT lesmodule voor’. Zonder deze optie verschijnt de ondertitel."
+  - id: cover_partner_logo
+    type: file
+    description: "Optioneel logo van de ontwikkelende organisatie, rechtsonder op de NLT-voorkant."
   - id: show_title_page_cover_description
     type: boolean
     description: "Legacy alias for show_colophon_cover_description. The cover description is now rendered in the colophon publication table."
   - id: title_page_cover_description
     type: string
     description: "Legacy alias for colophon_cover_description."
+  - id: show_back_cover
+    type: boolean
+    description: "Plaats het NLT-beeldmerk op een ongenummerde, even achterpagina. Standaard aan."
+  - id: module_classes
+    type: string
+    description: "Doelgroep na ‘NLT lesmodule voor’. Zonder deze optie verschijnt de ondertitel."
+  - id: cover_partner_logo
+    type: file
+    description: "Optioneel logo van de ontwikkelende organisatie, rechtsonder op de NLT-voorkant."
   - id: show_title_page_confidentiality_statement
     type: boolean
     description: "Legacy alias for show_colophon_confidentiality_statement. The confidentiality statement is now rendered in the colophon."
@@ -296,12 +310,12 @@ options:
     description: "Width of the logo in the title page. Default: 3.9cm."
   - id: title_page_title_font
     type: string
-    description: "Optional override for the title font on the title page. Default: roboto slab."
+    description: "Optional override for the title font on the title page. Defaults to the body font."
 
   # Colophon
   - id: show_colophon_publication_info
     type: boolean
-    description: "Show the automated colophon publication table when publication values are present. Default: true."
+    description: "Toon de auteurs en publicatiegegevens onder de eigen colofontekst. Standaard aan."
   - id: show_colophon_cover_description
     type: boolean
     description: "Show the optional cover description row in the colophon publication table. Default: false."
@@ -328,10 +342,10 @@ options:
     description: "Optional custom text shown below the colophon publication table and above the template watermark."
   - id: colophon_company_logo
     type: file
-    description: "Optional company logo shown opposite the shared TU logo above the colophon publication table."
+    description: "Optional company logo in the colophon."
   - id: show_colophon_watermark
     type: boolean
-    description: "Show the MyST/Typst/JBOS template watermark note at the bottom of the colophon. Default: true."
+    description: "Toon de MyST- en Typst-vermelding onderaan het colofon. Standaard uit."
 
   # Formal title-page metadata
   - id: thesis_degree

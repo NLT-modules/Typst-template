@@ -1,4 +1,6 @@
-#import "src/main.typ": thesis_template
+#import "src/main.typ": nlt_template
+[-IMPORTS-]
+#import "src/myst.typ": *
 
 // Use this file as the mapping layer between MyST data and the Typst layout.
 // It should stay as thin as possible:
@@ -12,30 +14,30 @@
 // - if an argument is omitted here, src/main.typ supplies the default
 
 
-#show: thesis_template.with(
+#show: nlt_template.with(
   // Shared document metadata
   // These values are reused across the cover, title page, and front matter.
 [# if project.title #]
-  title: "[-project.title-]",
+  title: "[-project.title | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
 [# elif doc.title #]
-  title: "[-doc.title-]",
+  title: "[-doc.title | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
 [# endif #]
 
 [# if project.subtitle #]
-  subtitle: "[-project.subtitle-]",
+  subtitle: "[-project.subtitle | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
 [# elif doc.subtitle #]
-  subtitle: "[-doc.subtitle-]",
+  subtitle: "[-doc.subtitle | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
 [# endif #]
 
 [# if project.authors or doc.authors #]
   authors: (
 [# if project.authors #]
 [# for author in project.authors #]
-    "[# if author.name #][-author.name-][# else #][-author-][# endif #]",
+    "[# if author.name #][-author.name | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-][# else #][-author-][# endif #]",
 [# endfor #]
 [# elif doc.authors #]
 [# for author in doc.authors #]
-    "[# if author.name #][-author.name-][# else #][-author-][# endif #]",
+    "[# if author.name #][-author.name | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-][# else #][-author-][# endif #]",
 [# endfor #]
 [# endif #]
   ),
@@ -149,11 +151,11 @@
   keywords: (
 [# if project.keywords #]
 [# for keyword in project.keywords #]
-    "[-keyword-]",
+    "[-keyword | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
 [# endfor #]
 [# elif doc.keywords #]
 [# for keyword in doc.keywords #]
-    "[-keyword-]",
+    "[-keyword | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
 [# endfor #]
 [# endif #]
   ),
@@ -189,6 +191,7 @@
 [# endif #]
 [# if parts.preface #]
   preface: [
+    #set heading(offset: 1)
 [-parts.preface-]
   ],
 [# endif #]
@@ -211,6 +214,9 @@
   // Document structure and front matter
 [# if options.show_cover_full is defined #]
   show_cover_full: [-options.show_cover_full-],
+[# endif #]
+[# if options.show_back_cover is defined #]
+  show_back_cover: [-options.show_back_cover-],
 [# endif #]
 [# if options.show_title_page is defined #]
   show_title_page: [-options.show_title_page-],
@@ -310,6 +316,12 @@
 [# endif #]
 
   // Cover-page options
+[# if options.module_classes #]
+  module_classes: "[-options.module_classes | replace("\\", "\\\\") | replace("\"", "\\\"") | replace("\n", "\\n")-]",
+[# endif #]
+[# if options.cover_partner_logo #]
+  cover_partner_logo: "[-options.cover_partner_logo-]",
+[# endif #]
 [# if options.cover_page_variant #]
   cover_page_variant: "[-options.cover_page_variant-]",
 [# endif #]
@@ -332,6 +344,9 @@
 [# endif #]
 [# if options.cover_title_text_color is defined and options.cover_title_text_color != none and options.cover_title_text_color != "" #]
   cover_title_text_color: "[-options.cover_title_text_color-]",
+[# endif #]
+[# if options.cover_title_font #]
+  cover_title_font: "[-options.cover_title_font-]",
 [# endif #]
 [# if options.cover_title_weight is defined and options.cover_title_weight != none and options.cover_title_weight != "" #]
   cover_title_weight: "[-options.cover_title_weight-]",
@@ -413,9 +428,6 @@
 [# if options.logo_titlepage_width is defined and options.logo_titlepage_width != none and options.logo_titlepage_width != "" #]
   logo_titlepage_width: [-options.logo_titlepage_width-],
 [# endif #]
-[# if options.title_font is defined and options.title_font != none and options.title_font != "" #]
-  title_font: "[-options.title_font-]",
-[# endif #]
 
 
   // Colophon options
@@ -462,9 +474,4 @@
 [# endif #]
 )
 
-// MyST adds helper imports here.
-[-IMPORTS-]
-
-
-// MyST adds the ordered document content here.
 [-CONTENT-]

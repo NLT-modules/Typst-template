@@ -337,7 +337,7 @@
   show_contributor_affiliations: true,
   title_alignment: "center",
   table_alignment: "left",
-  title_page_title_font: "Roboto Slab",
+  title_page_title_font: "Libertinus Serif",
 ) = {
   let author_line = render_comma_list(authors)
   let author_affiliation_line = render_lines(affiliations)
@@ -580,7 +580,7 @@
   committee: (),
   show_contributor_affiliations: true,
   formal_statement: none,
-  title_page_title_font: "Roboto Slab",
+  title_page_title_font: "Libertinus Serif",
 ) = {
   let author_line = render_comma_list(authors)
   let supervisor_cell = render_contributor_entries(
@@ -693,13 +693,13 @@
   basic_table_alignment: "left",
   logo_alignment: "center",
   logo_titlepage_width: 3.9cm,
-  title_page_title_font: "Roboto Slab",
+  title_page_title_font: "Libertinus Serif",
 ) = {
   let mode = resolve_title_page_variant(variant)
   let resolved_title = resolve_title_page_title(title)
 
   if start_on_new_page {
-    pagebreak()
+    pagebreak(weak: true)
   }
 
   if mode == "custom" {
